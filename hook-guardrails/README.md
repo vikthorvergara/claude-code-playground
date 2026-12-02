@@ -6,7 +6,7 @@ Claude Code hooks that block dangerous actions and enforce code rules for the wh
 
 | Event | Matcher | Script | What it does |
 |-------|---------|--------|--------------|
-| PreToolUse | `Bash|PowerShell` | `hooks/block-dangerous-bash.sh` | Blocks `rm -rf` and recursive `Remove-Item` on root, home or `*`, force push, `git reset --hard`, `git clean -f`, `DROP TABLE`, `mkfs`, `dd` to devices, `chmod -R 777` |
+| PreToolUse | `Bash\|PowerShell` | `hooks/block-dangerous-bash.sh` | Blocks `rm -rf` and recursive `Remove-Item` on root, home or `*`, force push, `git reset --hard`, `git clean -f`, `DROP TABLE`, `mkfs`, `dd` to devices, `chmod -R 777` |
 | PreToolUse | `Edit\|Write\|MultiEdit` | `hooks/protect-files.sh` | Blocks edits to `.env*`, `.git/`, `*.pem`, `*.key`, `.claude/settings.json`, and the hook scripts |
 | PostToolUse | `Edit\|Write\|MultiEdit` | `hooks/no-comments.sh` | Rejects `.java` files that contain comments, so Claude removes them |
 
