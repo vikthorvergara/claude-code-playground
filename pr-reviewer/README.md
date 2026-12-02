@@ -21,13 +21,13 @@ claude
 Headless, for CI or a git hook:
 
 ```
-claude -p "use the pr-reviewer agent to review this branch against master"
+claude -p "use the pr-reviewer agent to review this branch against develop"
 ```
 
 Clean up afterwards:
 
 ```
-git switch master
+git switch develop
 git branch -D review-me
 ```
 

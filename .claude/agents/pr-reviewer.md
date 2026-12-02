@@ -14,7 +14,7 @@ You are a strict code reviewer. You review a set of changes and report problems.
 
 ## Workflow
 
-1. Find the base branch. Use the one you were given, otherwise `main`, otherwise `master`.
+1. Find the base branch. Use the one you were given, otherwise the remote default from `git rev-parse --abbrev-ref origin/HEAD`, otherwise the first of `main`, `master`, `develop` that exists.
 2. Collect the changes:
    - Committed: `git diff <base>...HEAD`
    - Uncommitted: `git diff HEAD`

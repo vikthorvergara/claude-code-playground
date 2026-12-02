@@ -4,6 +4,7 @@ set -e
 repo="$(cd "$(dirname "$0")/.." && pwd)"
 cart="$repo/test-writer/src/main/java/com/playground/cart/Cart.java"
 branch="review-me"
+base="$(git -C "$repo" branch --show-current)"
 
 cd "$repo"
 
@@ -22,4 +23,4 @@ git add "$cart"
 git commit -q -m "Add coupon support to cart"
 
 echo "Created branch $branch with a change to review."
-echo "Back to master: git switch master && git branch -D $branch"
+echo "Back to $base: git switch $base && git branch -D $branch"

@@ -3,10 +3,12 @@
 command=$(grep -o '"command":"\([^"\\]\|\\.\)*"' | head -1)
 
 patterns=(
-  'rm -(rf|fr) +(/|~|\*)( |"|$)'
-  'git push .*(-f|--force)( |"|$)'
-  'git reset --hard'
-  'git clean -[a-z]*f'
+  'rm -(rf|fr) +(/|~|\*|/\*|~/|~/\*)( |"|$)'
+  'remove-item .*-recurse.*[ "](/|~|\*|[a-z]:(\\\\|/)?\*?|\$home|\$env:userprofile)( |\\"|"|$)'
+  'remove-item +(/|~|\*|[a-z]:(\\\\|/)?\*?|\$home|\$env:userprofile) .*-recurse'
+  'git( -C [^ ]+)? push .*(-f|--force)( |"|$)'
+  'git( -C [^ ]+)? reset --hard'
+  'git( -C [^ ]+)? clean -[a-z]*f'
   'drop +(table|database)'
   'mkfs'
   'dd +if=.* of=/dev/'
