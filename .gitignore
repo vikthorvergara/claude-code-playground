@@ -13,3 +13,5 @@ desktop.ini
 
 .worktrees/
 __pycache__/
+node_modules/
+agent-sdk-app/reports/
